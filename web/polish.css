@@ -1,0 +1,52 @@
+/* Murari Store - polish layer (loaded after style.css) */
+::selection{background:var(--brand);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background:var(--muted);background-clip:padding-box;border:2px solid transparent}
+body{background-image:radial-gradient(900px 500px at 105% -10%,rgba(52,169,109,.10),transparent 60%),radial-gradient(700px 400px at -10% 110%,rgba(240,180,41,.08),transparent 60%);background-attachment:fixed}
+:focus-visible{outline:3px solid rgba(31,138,85,.45);outline-offset:2px;border-radius:10px}
+input[type=number]::-webkit-inner-spin-button{opacity:.35}
+.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#nav a i{display:grid;place-items:center;width:24px;height:24px;font-style:normal}
+#nav a.sec .ico{width:18px;height:18px}
+#nav a.on::before{content:"";position:absolute;left:-12px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--gold)}
+.sbtn .ico{width:17px;height:17px}
+.side-foot .btn{gap:6px}.side-foot .ico{width:16px;height:16px}
+.page-h h1{background:linear-gradient(90deg,var(--ink),var(--ink) 60%,var(--brand));-webkit-background-clip:text;background-clip:text}
+.card{transition:box-shadow .2s,transform .2s,border-color .2s}
+.card.hov:hover{box-shadow:var(--sh2);transform:translateY(-2px)}
+/* sortable tables */
+table.t:not([data-nosort]) th{cursor:pointer;user-select:none;transition:color .15s}
+table.t:not([data-nosort]) th:hover{color:var(--ink)}
+table.t th.asc::after{content:" \25B2";font-size:9px;color:var(--brand)}
+table.t th.desc::after{content:" \25BC";font-size:9px;color:var(--brand)}
+table.t tbody tr{transition:background .12s}
+.tw{scroll-behavior:smooth}
+/* tooltips */
+[data-tip]{position:relative}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#13241c;color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px;white-space:nowrap;z-index:60;pointer-events:none;box-shadow:var(--sh2)}
+/* home month strip */
+.month-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.month-strip .card{padding:16px 20px;display:flex;gap:14px;align-items:center}
+.month-strip .badge{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--brand-l);color:var(--brand);flex:none}
+.month-strip .badge.y{background:var(--gold-l);color:var(--gold-d)}.month-strip .badge.b{background:var(--blue-l);color:var(--blue)}
+.month-strip .l{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--muted);letter-spacing:.5px}.month-strip .v{font-size:22px;font-weight:780;letter-spacing:-.5px}
+/* day close */
+.cl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.cl small{color:var(--muted);display:block}.cl .amt{font-weight:700}.cl.tot{border-bottom:0;border-top:2px solid var(--ink);margin-top:6px;padding-top:12px;font-size:19px;font-weight:800}
+.cl.info{opacity:.75}.cl input{width:130px;text-align:right}
+.diff{display:inline-block;padding:6px 16px;border-radius:99px;font-weight:800;font-size:15px}
+.diff.ok{background:var(--brand-l);color:var(--brand-d)}.diff.over{background:var(--gold-l);color:var(--gold-d)}.diff.short{background:var(--red-l);color:var(--red)}
+.big-input{font-size:30px !important;font-weight:800;text-align:center;padding:14px !important;letter-spacing:-.5px}
+/* import */
+.drop{border:2px dashed var(--line);border-radius:16px;padding:18px;text-align:center;color:var(--muted);background:var(--soft)}
+.sent{opacity:.5}
+/* nicer empty & banner */
+.empty{border:2px dashed var(--line);border-radius:var(--r);background:transparent}
+.tw .empty{border:0}
+.banner{border:1px solid rgba(240,180,41,.35)}
+/* delivery card finesse */
+.dc{box-shadow:0 1px 2px rgba(16,40,30,.04)}
+.dc:hover{box-shadow:var(--sh)}
+.dc .stepper{display:inline-flex;align-items:center;gap:2px;margin-left:8px;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+@media(max-width:820px){#nav a.on::before{display:none}.month-strip{grid-template-columns:1fr 1fr}}
